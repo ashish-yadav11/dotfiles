@@ -24,12 +24,12 @@ setopt SH_WORD_SPLIT
 ## PARAMETERS (man zshparam)
 
 HISTORY_IGNORE='(d|h|l|m|n|p|pb|pz|s|s *|t|u|y)'
-HISTSIZE=20000
+HISTSIZE=30000
 KEYTIMEOUT=1
 LC_ALL=C
 PROMPT_EOL_MARK=''
 READNULLCMD=less
-SAVEHIST=20000
+SAVEHIST=30000
 zle_highlight=(region:bg=#504945 special:none suffix:bold isearch:underline paste:none)
 
 
