@@ -1,0 +1,1 @@
+/home/ashish/.config/ranger/plugins/st_sendpwd.py

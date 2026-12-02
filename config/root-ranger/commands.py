@@ -1,0 +1,1 @@
+/home/ashish/.config/ranger/commands.py
