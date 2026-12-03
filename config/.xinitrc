@@ -69,5 +69,8 @@ adb start-server &
 /home/ashish/.scripts/ytmsclu-daemon.sh &
 xcompmgr &
 
+nmcli -g IP4.DOMAIN device show | grep -qF "iiserpune.ac.in" &&
+    systemctl --user --no-block start iiserlogin.service
+
 #exec valgrind --leak-check=full dwm
 exec dwm
