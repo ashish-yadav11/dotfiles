@@ -28,7 +28,7 @@ tail -f "$fifofile" |
         failed=0
         [ "$action" != history ] &&
             echo "$(date +%Y%m%d-%H%M%S) $url $action" >>"$logfile"
-        if ! echo "$url" | grep -qm1 \
+        if ! echo "$url" | grep -q \
                 "^https://\(music\|www\)\.youtube\.com/watch?v=...........$" ; then
             $notifyerror "action: $action\nurl: $url\nError: invalid url!"
             echo "Error: invalid url!\n\n" >>"$logfile"

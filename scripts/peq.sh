@@ -34,10 +34,10 @@ isdisabledpeq() {
             ;;
         *)
             if pw-cli info "$id" |
-                grep -qm1 'filter.smart.disabled = "true"' ; then
-            return 0
-        else
-            return 1
+                    grep -q 'filter.smart.disabled = "true"' ; then
+                return 0
+            else
+                return 1
             fi
             ;;
     esac

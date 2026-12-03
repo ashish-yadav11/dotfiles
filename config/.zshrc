@@ -324,7 +324,7 @@ __lk_helper() {
         1) url="$1" ;;
         *) echo "Invalid usage!"; return 2 ;;
     esac
-    if ! echo "$url" | grep -qm1 \
+    if ! echo "$url" | grep -q \
             "^https://\(music\|www\)\.youtube\.com/watch?v=...........\(&\|$\)" ; then
         echo "Invalid url: \`$url'!"
         return 1
