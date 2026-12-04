@@ -22,8 +22,8 @@ case "$1" in
         sigdsblocks 6 # cpu
         sigdsblocks 7 # ram
 
-        time="$(date +%H%M)"
-        if [ "$time" -ge 2200 ] || [ "$time" -lt 0600 ] ; then
+        hour="$(date +%-H)"
+        if [ "$hour" -ge 22 ] || [ "$hour" -lt 7 ] ; then
             redshift -PO 4500
         else
             redshift -x
