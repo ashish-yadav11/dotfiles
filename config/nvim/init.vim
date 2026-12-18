@@ -82,6 +82,8 @@ inoremap                        <S-Tab>                 <C-v><Tab>
 " ctrl+space to insert date
 inoremap                        <C-Space>               <C-r>=strftime("%y%m%d")<CR>
 cnoremap                        <C-Space>               <C-r>=strftime("%y%m%d")<CR>
+" zt but ~20% from top
+nnoremap        <expr>          zT                      'zt' . winheight(0)/5 . '<c-y>'
 
 
 " general
