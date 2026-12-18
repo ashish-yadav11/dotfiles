@@ -1,7 +1,10 @@
 #!/bin/dash
+script="doubleclick"
 lck7file="$XDG_RUNTIME_DIR/doubleclick.1.lck"
 lck8file="$XDG_RUNTIME_DIR/doubleclick.2.lck"
 lck9file="$XDG_RUNTIME_DIR/doubleclick.3.lck"
+
+pulsenormalize="/home/ashish/.scripts/pulse_normalize.sh"
 
 t=0.3 # buffer to wait for the next click
 dt=0.01 # >> `time flock -n <fd>` + ddt
@@ -17,11 +20,11 @@ action2() {
     playerctl next
 }
 action3() {
-    /home/ashish/.scripts/pulse_normalize.sh
+    $pulsenormalize
 }
 
 errorexit() {
-    notify-send -u critical -t 0 dwm 'doubleclick: something went wrong!'
+    notify-send -u critical -t 0 dwm "$script: something went wrong!"
     exit
 
 }

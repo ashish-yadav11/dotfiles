@@ -1,4 +1,5 @@
 #!/bin/dash
+script="doubleprev"
 lck7file="$XDG_RUNTIME_DIR/doubleprev.1.lck"
 lck8file="$XDG_RUNTIME_DIR/doubleprev.2.lck"
 lck9file="$XDG_RUNTIME_DIR/doubleprev.3.lck"
@@ -24,7 +25,7 @@ action3() {
 }
 
 errorexit() {
-    notify-send -u critical -t 0 dwm 'doubleprev: something went wrong!'
+    notify-send -u critical -t 0 dwm "$script: something went wrong!"
     exit
 
 }

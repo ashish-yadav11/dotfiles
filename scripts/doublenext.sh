@@ -1,7 +1,11 @@
 #!/bin/dash
+script="doublenext"
 lck7file="$XDG_RUNTIME_DIR/doublenext.1.lck"
 lck8file="$XDG_RUNTIME_DIR/doublenext.2.lck"
 lck9file="$XDG_RUNTIME_DIR/doublenext.3.lck"
+
+ytmscluytb="/home/ashish/.scripts/ytmsclu.sh"
+ytmsclumpv="/home/ashish/.scripts/ytmsclu-local.sh"
 
 t=0.3 # buffer to wait for the next click
 dt=0.01 # >> `time flock -n <fd>` + ddt
@@ -14,14 +18,22 @@ action1() {
     pactl set-sink-volume @DEFAULT_SINK@ +1%
 }
 action2() {
-    setsid -f /home/ashish/.scripts/ytmsclu.sh
+    case "$(playerctl status)" in
+        *"org.mpris.MediaPlayer2.mpv"*": active"*)
+            echo "run $ytmsclumpv"' ${path}' |
+                socat - /tmp/music-mpv.socket
+            ;;
+        *)
+            setsid -f $ytmscluytb
+            ;;
+    esac
 }
 action3() {
     pactl set-sink-volume @DEFAULT_SINK@ +3%
 }
 
 errorexit() {
-    notify-send -u critical -t 0 dwm 'doublenext: something went wrong!'
+    notify-send -u critical -t 0 dwm "$script: something went wrong!"
     exit
 
 }

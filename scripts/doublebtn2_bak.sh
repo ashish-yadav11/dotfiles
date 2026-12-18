@@ -42,7 +42,7 @@ action2() {
                 socat - /tmp/music-mpv.socket
             ;;
         *)
-            $ytmscluytb
+            setsid -f $ytmscluytb
             ;;
     esac
 }
