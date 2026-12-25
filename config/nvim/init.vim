@@ -83,7 +83,10 @@ inoremap                        <S-Tab>                 <C-v><Tab>
 inoremap                        <C-Space>               <C-r>=strftime("%y%m%d")<CR>
 cnoremap                        <C-Space>               <C-r>=strftime("%y%m%d")<CR>
 " zt but ~20% from top
-nnoremap        <expr>          zT                      'zt' . winheight(0)/5 . '<c-y>'
+nnoremap                        zT                      zt
+xnoremap                        zT                      zt
+nnoremap        <expr>          zt                      'zt' . (winheight(0)/5) . "\<C-Y>"
+xnoremap        <expr>          zt                      'zt' . (winheight(0)/5) . "\<C-Y>"
 
 
 " general
